@@ -1,0 +1,1865 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+  "metadata": {
+    "name": "Toy bank - PQC audit foundation",
+    "version": "0.1.0",
+    "purpose": "Declared architecture and crypto intent for a synthetic regulated bank, used to run a PQC readiness audit.",
+    "data-policy": "synthetic-only",
+    "finos-projects": {
+      "calm": "https://calm.finos.org",
+      "ccc": "https://ccc.finos.org",
+      "sdlc-controls": "https://sdlc-common-controls.finos.org/",
+      "cdm": "https://www.finos.org/common-domain-model"
+    },
+    "audit-kit": "https://github.com/MKQuantum/pqc-controls-risk-audit-kit"
+  },
+  "controls": {
+    "pqc-governance": {
+      "description": "Board-level accountability for quantum risk.",
+      "requirements": [
+        {
+          "requirement-url": "https://toybank.example.com/controls/pqc/pqc-gov-01.requirement.json",
+          "config": {
+            "control-id": "PQC-GOV-01",
+            "name": "PQC governance and accountability",
+            "description": "Named executive owner and oversight forum.",
+            "accountable-executive": "Chief Information Security Officer (toy)",
+            "oversight-forum": "Technology Risk Committee",
+            "policy-ref": "policies/cryptography-policy-v0.3 (draft)",
+            "board-reporting-frequency": "annual",
+            "evidence": [
+              "cryptography policy",
+              "committee minutes",
+              "board paper"
+            ]
+          }
+        }
+      ]
+    },
+    "pqc-crypto-inventory": {
+      "description": "Observed cryptographic inventory is maintained as CBOM.",
+      "requirements": [
+        {
+          "requirement-url": "https://toybank.example.com/controls/pqc/pqc-inv-01.requirement.json",
+          "config": {
+            "control-id": "PQC-INV-01",
+            "name": "Cryptographic inventory",
+            "description": "CBOM from code, network and key-store discovery; compared with declared assets in this model.",
+            "inventory-format": "CycloneDX-CBOM",
+            "discovery-methods": [
+              "code-scan",
+              "network-scan",
+              "key-store-export",
+              "vendor-attestation"
+            ],
+            "refresh-frequency": "per-build",
+            "coverage-target-percent": 80,
+            "inventory-ref": "cbom-repository",
+            "evidence": [
+              "latest CBOM",
+              "scan coverage report",
+              "declared-vs-observed delta report"
+            ]
+          }
+        }
+      ]
+    },
+    "pqc-migration": {
+      "description": "Programme to move to quantum-safe cryptography.",
+      "requirements": [
+        {
+          "requirement-url": "https://toybank.example.com/controls/pqc/pqc-mig-01.requirement.json",
+          "config": {
+            "control-id": "PQC-MIG-01",
+            "name": "Migration programme management",
+            "description": "Phased programme starting with discovery.",
+            "programme-owner": "Head of Security Engineering (toy)",
+            "phase": "discovery",
+            "milestones": [
+              {
+                "milestone": "Complete cryptographic inventory",
+                "target-date": "2027-06-30"
+              },
+              {
+                "milestone": "Hybrid KEM on all edge and internal TLS",
+                "target-date": "2028-06-30"
+              },
+              {
+                "milestone": "PQC signatures in internal PKI",
+                "target-date": "2029-12-31"
+              }
+            ],
+            "dependency-tracking": "vendor roadmap register (not yet created)",
+            "evidence": [
+              "programme plan",
+              "milestone tracker",
+              "vendor roadmap register"
+            ]
+          }
+        }
+      ]
+    },
+    "pqc-incident-response": {
+      "description": "Response to cryptographic weakness or compromise.",
+      "requirements": [
+        {
+          "requirement-url": "https://toybank.example.com/controls/pqc/pqc-ir-01.requirement.json",
+          "config": {
+            "control-id": "PQC-IR-01",
+            "name": "Cryptographic incident response",
+            "description": "Playbook exists; emergency algorithm swap not yet exercised.",
+            "crypto-compromise-playbook": "playbooks/crypto-compromise-v1",
+            "emergency-algorithm-swap-tested": false,
+            "last-exercise-date": "never",
+            "evidence": [
+              "playbook",
+              "exercise report (none)"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "unique-id": "retail-customer",
+      "node-type": "actor",
+      "name": "Retail customer",
+      "description": "Synthetic retail customer using online banking."
+    },
+    {
+      "unique-id": "treasury-trader",
+      "node-type": "actor",
+      "name": "Treasury trader",
+      "description": "Synthetic markets/treasury user booking repo and derivative trades."
+    },
+    {
+      "unique-id": "internal-auditor",
+      "node-type": "actor",
+      "name": "Internal auditor",
+      "description": "Performs the PQC readiness audit using evidence from the vault."
+    },
+    {
+      "unique-id": "cloud-sandbox-account",
+      "node-type": "ecosystem",
+      "name": "Cloud sandbox account",
+      "description": "Sandbox cloud account hosting the toy bank. Target for FINOS CCC validators.",
+      "metadata": {
+        "finos-ccc": {
+          "catalogs": "https://ccc.finos.org/catalogs",
+          "mapping-status": "to-be-mapped"
+        }
+      }
+    },
+    {
+      "unique-id": "zone-edge",
+      "node-type": "network",
+      "name": "Edge zone",
+      "description": "Internet-facing edge zone (gateway)."
+    },
+    {
+      "unique-id": "zone-core",
+      "node-type": "network",
+      "name": "Core zone",
+      "description": "Internal application zone (ledger, payments, identity, trading, reporting)."
+    },
+    {
+      "unique-id": "zone-data",
+      "node-type": "network",
+      "name": "Data zone",
+      "description": "Restricted data zone (databases and long-term archive)."
+    },
+    {
+      "unique-id": "zone-security",
+      "node-type": "network",
+      "name": "Security zone",
+      "description": "Security and assurance zone (keys, PKI, logging, build, crypto inventory, evidence)."
+    },
+    {
+      "unique-id": "toy-bank-platform",
+      "node-type": "system",
+      "name": "Toy bank platform",
+      "description": "Logical boundary of the synthetic bank. All data is synthetic.",
+      "metadata": {
+        "data-policy": "synthetic-only",
+        "cdm-major-version": 7
+      }
+    },
+    {
+      "unique-id": "online-banking-web",
+      "node-type": "webclient",
+      "name": "Online banking web app",
+      "description": "Customer web/mobile front end (synthetic)."
+    },
+    {
+      "unique-id": "api-gateway",
+      "node-type": "service",
+      "name": "API gateway",
+      "description": "Terminates customer TLS and routes to internal services. Primary crypto boundary at the edge.",
+      "metadata": {
+        "zone": "zone-edge",
+        "declared-crypto-assets": [
+          {
+            "asset": "edge-tls-certificate",
+            "type": "certificate",
+            "algorithm": "ECDSA-P256"
+          },
+          {
+            "asset": "edge-tls-key-exchange",
+            "type": "key-exchange",
+            "algorithm": "X25519MLKEM768 (pilot, classical fallback)"
+          }
+        ]
+      },
+      "controls": {
+        "pqc-agility": {
+          "description": "Edge TLS must be reconfigurable to hybrid and PQC suites without code change.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-agi-01.requirement.json",
+              "config": {
+                "control-id": "PQC-AGI-01",
+                "name": "Cryptographic agility",
+                "description": "Gateway TLS groups and certs are set by config; hybrid KEM pilot is live.",
+                "algorithms-configurable": true,
+                "abstraction-layer": "gateway TLS profile config",
+                "hybrid-mode-supported": true,
+                "rollback-plan": true,
+                "evidence": [
+                  "gateway TLS profile in git",
+                  "rollback runbook"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "identity-service",
+      "node-type": "service",
+      "name": "Identity service",
+      "description": "Customer authentication, session tokens, mobile-ID KYC onboarding.",
+      "metadata": {
+        "zone": "zone-core",
+        "declared-crypto-assets": [
+          {
+            "asset": "jwt-signing-key",
+            "type": "signing-key",
+            "algorithm": "ECDSA-P256 (ES256)"
+          }
+        ]
+      },
+      "controls": {
+        "pqc-agility": {
+          "description": "Token signing algorithm must be swappable.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-agi-01.requirement.json",
+              "config": {
+                "control-id": "PQC-AGI-01",
+                "name": "Cryptographic agility",
+                "description": "JWT signing alg is a config value but verifiers hard-code ES256.",
+                "algorithms-configurable": true,
+                "abstraction-layer": "none (verifiers hard-coded)",
+                "hybrid-mode-supported": false,
+                "rollback-plan": false,
+                "evidence": [
+                  "token library inventory"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "core-ledger",
+      "node-type": "service",
+      "name": "Core ledger",
+      "description": "Double-entry ledger with event lineage (synthetic accounts).",
+      "metadata": {
+        "zone": "zone-core",
+        "declared-crypto-assets": [
+          {
+            "asset": "ledger-envelope-key",
+            "type": "data-key",
+            "algorithm": "AES-256-GCM"
+          }
+        ]
+      }
+    },
+    {
+      "unique-id": "ledger-db",
+      "node-type": "database",
+      "name": "Ledger database",
+      "description": "Operational ledger store.",
+      "metadata": {
+        "zone": "zone-data"
+      },
+      "controls": {
+        "pqc-data-exposure": {
+          "description": "Operational data, short confidentiality lifetime.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-hndl-01.requirement.json",
+              "config": {
+                "control-id": "PQC-HNDL-01",
+                "name": "Long-lived data exposure",
+                "description": "Account and transaction data in the operational store.",
+                "data-classification": "confidential",
+                "confidentiality-lifetime-years": 7,
+                "retention-years": 7,
+                "encryption-at-rest": "AES-256 (TDE)",
+                "hndl-risk-rating": "medium",
+                "evidence": [
+                  "db encryption config",
+                  "data classification register"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "payments-gateway",
+      "node-type": "service",
+      "name": "Payments gateway",
+      "description": "ISO 20022 message creation, signing and rail connectivity (instant, batch, wire simulated).",
+      "metadata": {
+        "zone": "zone-core",
+        "declared-crypto-assets": [
+          {
+            "asset": "iso20022-message-signing-key",
+            "type": "signing-key",
+            "algorithm": "RSA-2048"
+          }
+        ]
+      },
+      "controls": {
+        "pqc-agility": {
+          "description": "Message signing algorithm change requires vendor-library upgrade.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-agi-01.requirement.json",
+              "config": {
+                "control-id": "PQC-AGI-01",
+                "name": "Cryptographic agility",
+                "description": "Signing is behind an internal interface; library is not yet PQC-capable.",
+                "algorithms-configurable": true,
+                "abstraction-layer": "signing service interface",
+                "hybrid-mode-supported": false,
+                "rollback-plan": false,
+                "evidence": [
+                  "signing interface design doc"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "treasury-trade-capture",
+      "node-type": "service",
+      "name": "Treasury trade capture",
+      "description": "Captures repo and derivative trades as CDM objects (synthetic).",
+      "metadata": {
+        "zone": "zone-core",
+        "standards": [
+          "FINOS CDM"
+        ],
+        "synthetic-data-generator": {
+          "path": "cdm-component/",
+          "cdm-release": "7.12.0",
+          "products": [
+            "repo",
+            "fx_forward"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "cdm-trade-store",
+      "node-type": "database",
+      "name": "CDM trade store",
+      "description": "Persistent store of CDM trade and event JSON.",
+      "metadata": {
+        "zone": "zone-data",
+        "standards": [
+          "FINOS CDM"
+        ],
+        "sample-data": "cdm-component/samples/"
+      },
+      "controls": {
+        "pqc-data-exposure": {
+          "description": "Trade positions are commercially sensitive for many years.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-hndl-01.requirement.json",
+              "config": {
+                "control-id": "PQC-HNDL-01",
+                "name": "Long-lived data exposure",
+                "description": "Derivative and repo trades can remain sensitive until maturity and beyond.",
+                "data-classification": "restricted",
+                "confidentiality-lifetime-years": 15,
+                "retention-years": 10,
+                "encryption-at-rest": "AES-256-GCM (KMS envelope)",
+                "hndl-risk-rating": "high",
+                "evidence": [
+                  "trade store encryption config",
+                  "retention schedule"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "regulatory-reporting",
+      "node-type": "service",
+      "name": "Regulatory reporting",
+      "description": "Generates periodic reports from ledger and trade data (synthetic).",
+      "metadata": {
+        "zone": "zone-core"
+      }
+    },
+    {
+      "unique-id": "records-archive",
+      "node-type": "database",
+      "name": "Records archive",
+      "description": "Long-term statements, KYC documents and filed reports.",
+      "metadata": {
+        "zone": "zone-data",
+        "declared-crypto-assets": [
+          {
+            "asset": "archive-integrity-signature",
+            "type": "signing-key",
+            "algorithm": "RSA-2048"
+          }
+        ]
+      },
+      "controls": {
+        "pqc-data-exposure": {
+          "description": "Long retention and long confidentiality lifetime.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-hndl-01.requirement.json",
+              "config": {
+                "control-id": "PQC-HNDL-01",
+                "name": "Long-lived data exposure",
+                "description": "KYC documents and statements retained long term; transferred over classical-only channels.",
+                "data-classification": "restricted",
+                "confidentiality-lifetime-years": 25,
+                "retention-years": 10,
+                "encryption-at-rest": "AES-256-GCM",
+                "hndl-risk-rating": "high",
+                "evidence": [
+                  "archive retention policy",
+                  "transfer channel inventory"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "kms",
+      "node-type": "service",
+      "name": "Key management service",
+      "description": "HSM-backed key custody and envelope encryption for platform services.",
+      "metadata": {
+        "zone": "zone-security",
+        "declared-crypto-assets": [
+          {
+            "asset": "master-keys",
+            "type": "key-encryption-key",
+            "algorithm": "AES-256"
+          },
+          {
+            "asset": "wrapping-keys",
+            "type": "key-wrapping",
+            "algorithm": "RSA-2048"
+          }
+        ]
+      },
+      "controls": {
+        "pqc-key-management": {
+          "description": "Keys are custodied centrally with usage logging.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-kms-01.requirement.json",
+              "config": {
+                "control-id": "PQC-KMS-01",
+                "name": "Key management and PKI",
+                "description": "HSM-backed keys; rotation defined; PQC key types not yet supported.",
+                "key-custody": "hsm",
+                "key-rotation-days": 365,
+                "root-ca-algorithm": "n/a (see internal-ca)",
+                "pqc-signature-roadmap": "awaiting HSM vendor ML-KEM/ML-DSA support statement",
+                "key-usage-logging": true,
+                "evidence": [
+                  "key inventory export",
+                  "rotation records",
+                  "HSM vendor roadmap"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "internal-ca",
+      "node-type": "service",
+      "name": "Internal certificate authority",
+      "description": "Issues service and mTLS certificates.",
+      "metadata": {
+        "zone": "zone-security",
+        "declared-crypto-assets": [
+          {
+            "asset": "root-ca",
+            "type": "certificate",
+            "algorithm": "RSA-3072"
+          },
+          {
+            "asset": "issuing-ca",
+            "type": "certificate",
+            "algorithm": "ECDSA-P256"
+          }
+        ]
+      },
+      "controls": {
+        "pqc-key-management": {
+          "description": "Internal PKI hierarchy.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-kms-01.requirement.json",
+              "config": {
+                "control-id": "PQC-KMS-01",
+                "name": "Key management and PKI",
+                "description": "Classical root; PQC signature roadmap drafted but not approved.",
+                "key-custody": "hsm",
+                "key-rotation-days": 90,
+                "root-ca-algorithm": "RSA-3072",
+                "pqc-signature-roadmap": "draft, not approved",
+                "key-usage-logging": true,
+                "evidence": [
+                  "CA certificate policy",
+                  "issuance logs"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "siem-logging",
+      "node-type": "service",
+      "name": "SIEM and logging",
+      "description": "Collects security and key-usage logs.",
+      "metadata": {
+        "zone": "zone-security"
+      }
+    },
+    {
+      "unique-id": "ci-cd-pipeline",
+      "node-type": "service",
+      "name": "CI/CD pipeline",
+      "description": "Builds, signs and deploys services; runs crypto scans and SDLC checks.",
+      "metadata": {
+        "zone": "zone-security",
+        "finos-sdlc-controls": "https://sdlc-common-controls.finos.org/",
+        "declared-crypto-assets": [
+          {
+            "asset": "artifact-signing-key",
+            "type": "signing-key",
+            "algorithm": "ECDSA-P256"
+          }
+        ]
+      }
+    },
+    {
+      "unique-id": "crypto-scanner",
+      "node-type": "service",
+      "name": "Crypto discovery scanner",
+      "description": "Code, network (TLS) and key-store scans that produce CycloneDX CBOMs.",
+      "metadata": {
+        "zone": "zone-security"
+      }
+    },
+    {
+      "unique-id": "cbom-repository",
+      "node-type": "database",
+      "name": "CBOM repository",
+      "description": "Stores observed cryptographic inventory (CycloneDX CBOM) per build and scan.",
+      "metadata": {
+        "zone": "zone-security"
+      }
+    },
+    {
+      "unique-id": "audit-evidence-vault",
+      "node-type": "database",
+      "name": "Audit evidence vault",
+      "description": "Read-only evidence store for auditors; feeds the RFI.",
+      "metadata": {
+        "zone": "zone-security"
+      }
+    },
+    {
+      "unique-id": "payment-network",
+      "node-type": "ecosystem",
+      "name": "Payment network (simulated)",
+      "description": "Third-party clearing/payment network. Crypto is controlled by the operator.",
+      "metadata": {
+        "third-party": true
+      },
+      "controls": {
+        "pqc-third-party": {
+          "description": "Third-party cryptographic dependency.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-3p-01.requirement.json",
+              "config": {
+                "control-id": "PQC-3P-01",
+                "name": "Third-party cryptographic dependency",
+                "description": "Network dictates TLS and signing algorithms; no PQC statement received.",
+                "third-party": "Simulated payment network operator",
+                "crypto-attestation-status": "none",
+                "contractual-pqc-clause": false,
+                "contingency": "none defined",
+                "evidence": [
+                  "vendor questionnaire (not sent)"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "kyc-vendor",
+      "node-type": "ecosystem",
+      "name": "KYC verification vendor (simulated)",
+      "description": "Third-party identity verification service.",
+      "metadata": {
+        "third-party": true
+      },
+      "controls": {
+        "pqc-third-party": {
+          "description": "Third-party cryptographic dependency.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-3p-01.requirement.json",
+              "config": {
+                "control-id": "PQC-3P-01",
+                "name": "Third-party cryptographic dependency",
+                "description": "Attestation requested, not yet received.",
+                "third-party": "Simulated KYC vendor",
+                "crypto-attestation-status": "requested",
+                "contractual-pqc-clause": false,
+                "contingency": "switch to alternate vendor (not tested)",
+                "evidence": [
+                  "vendor questionnaire",
+                  "request log"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "rel-customer-web",
+      "description": "Customer uses the web app.",
+      "relationship-type": {
+        "interacts": {
+          "actor": "retail-customer",
+          "nodes": [
+            "online-banking-web"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-trader-capture",
+      "description": "Trader books trades.",
+      "relationship-type": {
+        "interacts": {
+          "actor": "treasury-trader",
+          "nodes": [
+            "treasury-trade-capture"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-auditor-vault",
+      "description": "Auditor reads evidence.",
+      "relationship-type": {
+        "interacts": {
+          "actor": "internal-auditor",
+          "nodes": [
+            "audit-evidence-vault"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-cloud-zones",
+      "description": "Zones live in the sandbox cloud account.",
+      "relationship-type": {
+        "composed-of": {
+          "container": "cloud-sandbox-account",
+          "nodes": [
+            "zone-edge",
+            "zone-core",
+            "zone-data",
+            "zone-security"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-platform-components",
+      "description": "Bank platform components.",
+      "relationship-type": {
+        "composed-of": {
+          "container": "toy-bank-platform",
+          "nodes": [
+            "api-gateway",
+            "identity-service",
+            "core-ledger",
+            "ledger-db",
+            "payments-gateway",
+            "treasury-trade-capture",
+            "cdm-trade-store",
+            "regulatory-reporting",
+            "records-archive",
+            "kms",
+            "internal-ca",
+            "siem-logging",
+            "ci-cd-pipeline",
+            "crypto-scanner",
+            "cbom-repository",
+            "audit-evidence-vault"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-deploy-edge",
+      "description": "Gateway in edge zone.",
+      "relationship-type": {
+        "deployed-in": {
+          "container": "zone-edge",
+          "nodes": [
+            "api-gateway"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-deploy-core",
+      "description": "Application services in core zone.",
+      "relationship-type": {
+        "deployed-in": {
+          "container": "zone-core",
+          "nodes": [
+            "identity-service",
+            "core-ledger",
+            "payments-gateway",
+            "treasury-trade-capture",
+            "regulatory-reporting"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-deploy-data",
+      "description": "Data stores in restricted zone.",
+      "relationship-type": {
+        "deployed-in": {
+          "container": "zone-data",
+          "nodes": [
+            "ledger-db",
+            "cdm-trade-store",
+            "records-archive"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "rel-deploy-security",
+      "description": "Security plane services.",
+      "relationship-type": {
+        "deployed-in": {
+          "container": "zone-security",
+          "nodes": [
+            "kms",
+            "internal-ca",
+            "siem-logging",
+            "ci-cd-pipeline",
+            "crypto-scanner",
+            "cbom-repository",
+            "audit-evidence-vault"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-web-gateway",
+      "description": "Customer traffic to the edge.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "online-banking-web"
+          },
+          "destination": {
+            "node": "api-gateway"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Customer traffic to the edge.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "X25519MLKEM768 (pilot)",
+                "authentication": "ECDSA-P256",
+                "pqc-status": "hybrid-pilot",
+                "target-state": "hybrid KEM on all edge listeners"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-gateway-identity",
+      "description": "Authentication calls.",
+      "protocol": "mTLS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "api-gateway"
+          },
+          "destination": {
+            "node": "identity-service"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Authentication calls.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM; PQC-signed internal certs when CA supports"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-gateway-ledger",
+      "description": "Account and transaction API.",
+      "protocol": "mTLS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "api-gateway"
+          },
+          "destination": {
+            "node": "core-ledger"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Account and transaction API.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-identity-kycvendor",
+      "description": "Mobile-ID KYC verification.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "identity-service"
+          },
+          "destination": {
+            "node": "kyc-vendor"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Mobile-ID KYC verification.",
+                "protocol-version": "TLS1.2",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "RSA-2048",
+                "pqc-status": "vendor-controlled",
+                "target-state": "vendor attestation then hybrid if offered"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-ledger-ledgerdb",
+      "description": "Ledger persistence.",
+      "protocol": "JDBC",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "core-ledger"
+          },
+          "destination": {
+            "node": "ledger-db"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Ledger persistence.",
+                "protocol-version": "TLS1.2",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "RSA-2048",
+                "pqc-status": "classical",
+                "target-state": "TLS1.3 hybrid when driver supports"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-ledger-payments",
+      "description": "Payment instructions.",
+      "protocol": "mTLS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "core-ledger"
+          },
+          "destination": {
+            "node": "payments-gateway"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Payment instructions.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-payments-network",
+      "description": "Rail connectivity to the simulated network.",
+      "protocol": "mTLS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "payments-gateway"
+          },
+          "destination": {
+            "node": "payment-network"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Rail connectivity to the simulated network.",
+                "protocol-version": "TLS1.2",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "RSA-2048",
+                "pqc-status": "vendor-controlled",
+                "target-state": "dependent on operator roadmap"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-trade-cdmstore",
+      "description": "Persist CDM trades and events.",
+      "protocol": "JDBC",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "treasury-trade-capture"
+          },
+          "destination": {
+            "node": "cdm-trade-store"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Persist CDM trades and events.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-trade-ledger",
+      "description": "Post settlement and cash movements.",
+      "protocol": "mTLS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "treasury-trade-capture"
+          },
+          "destination": {
+            "node": "core-ledger"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Post settlement and cash movements.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-reporting-ledger",
+      "description": "Read ledger for reports.",
+      "protocol": "mTLS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "regulatory-reporting"
+          },
+          "destination": {
+            "node": "core-ledger"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Read ledger for reports.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-reporting-cdmstore",
+      "description": "Read trades for reports.",
+      "protocol": "JDBC",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "regulatory-reporting"
+          },
+          "destination": {
+            "node": "cdm-trade-store"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Read trades for reports.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-reporting-archive",
+      "description": "Archive filed reports.",
+      "protocol": "SFTP",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "regulatory-reporting"
+          },
+          "destination": {
+            "node": "records-archive"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Archive filed reports.",
+                "protocol-version": "SSH-2",
+                "key-exchange": "curve25519-sha256",
+                "authentication": "ssh-rsa host key (RSA-2048)",
+                "pqc-status": "classical",
+                "target-state": "mlkem768x25519-sha256 (hybrid SSH KEX)"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-ledger-archive",
+      "description": "Archive statements and KYC documents.",
+      "protocol": "SFTP",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "core-ledger"
+          },
+          "destination": {
+            "node": "records-archive"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Archive statements and KYC documents.",
+                "protocol-version": "SSH-2",
+                "key-exchange": "curve25519-sha256",
+                "authentication": "ssh-rsa host key (RSA-2048)",
+                "pqc-status": "classical",
+                "target-state": "mlkem768x25519-sha256 (hybrid SSH KEX)"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-ledger-kms",
+      "description": "Envelope encryption and key unwrap.",
+      "protocol": "mTLS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "core-ledger"
+          },
+          "destination": {
+            "node": "kms"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Envelope encryption and key unwrap.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-identity-kms",
+      "description": "Token signing key operations.",
+      "protocol": "mTLS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "identity-service"
+          },
+          "destination": {
+            "node": "kms"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Token signing key operations.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-payments-kms",
+      "description": "Message signing key operations.",
+      "protocol": "mTLS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "payments-gateway"
+          },
+          "destination": {
+            "node": "kms"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Message signing key operations.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-ca-kms",
+      "description": "CA keys held in HSM.",
+      "protocol": "mTLS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "internal-ca"
+          },
+          "destination": {
+            "node": "kms"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "CA keys held in HSM.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-kms-siem",
+      "description": "Key usage logs.",
+      "protocol": "TLS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "kms"
+          },
+          "destination": {
+            "node": "siem-logging"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Key usage logs.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-gateway-siem",
+      "description": "Gateway access logs.",
+      "protocol": "TLS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "api-gateway"
+          },
+          "destination": {
+            "node": "siem-logging"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Gateway access logs.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-cicd-scanner",
+      "description": "Trigger code crypto scans per build.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "ci-cd-pipeline"
+          },
+          "destination": {
+            "node": "crypto-scanner"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Trigger code crypto scans per build.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-scanner-gateway",
+      "description": "Active TLS probe of the edge.",
+      "protocol": "TLS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "crypto-scanner"
+          },
+          "destination": {
+            "node": "api-gateway"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Active TLS probe of the edge.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "probe (offers all groups)",
+                "authentication": "n/a",
+                "pqc-status": "classical",
+                "target-state": "observe-only"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-scanner-payments",
+      "description": "Active TLS probe of the payments gateway.",
+      "protocol": "TLS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "crypto-scanner"
+          },
+          "destination": {
+            "node": "payments-gateway"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Active TLS probe of the payments gateway.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "probe (offers all groups)",
+                "authentication": "n/a",
+                "pqc-status": "classical",
+                "target-state": "observe-only"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-scanner-cbom",
+      "description": "Publish CBOMs.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "crypto-scanner"
+          },
+          "destination": {
+            "node": "cbom-repository"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Publish CBOMs.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-kms-cbom",
+      "description": "Export key inventory into the CBOM.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "kms"
+          },
+          "destination": {
+            "node": "cbom-repository"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Export key inventory into the CBOM.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-cbom-vault",
+      "description": "Evidence export.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "cbom-repository"
+          },
+          "destination": {
+            "node": "audit-evidence-vault"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Evidence export.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-siem-vault",
+      "description": "Log evidence export.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "siem-logging"
+          },
+          "destination": {
+            "node": "audit-evidence-vault"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "Log evidence export.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "conn-cicd-vault",
+      "description": "SDLC and signing attestations.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "ci-cd-pipeline"
+          },
+          "destination": {
+            "node": "audit-evidence-vault"
+          }
+        }
+      },
+      "controls": {
+        "pqc-transport": {
+          "description": "Declared transport cryptography for this connection.",
+          "requirements": [
+            {
+              "requirement-url": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+              "config": {
+                "control-id": "PQC-TLS-01",
+                "name": "Transport cryptography policy",
+                "description": "SDLC and signing attestations.",
+                "protocol-version": "TLS1.3",
+                "key-exchange": "ECDHE-P256",
+                "authentication": "ECDSA-P256 (internal CA)",
+                "pqc-status": "classical",
+                "target-state": "hybrid KEM"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "flows": [
+    {
+      "unique-id": "flow-customer-payment",
+      "name": "Customer payment",
+      "description": "Customer initiates a payment that is posted, signed and sent to the network.",
+      "transitions": [
+        {
+          "relationship-unique-id": "conn-web-gateway",
+          "sequence-number": 1,
+          "description": "Customer submits payment over TLS."
+        },
+        {
+          "relationship-unique-id": "conn-gateway-identity",
+          "sequence-number": 2,
+          "description": "Session and token verified."
+        },
+        {
+          "relationship-unique-id": "conn-gateway-ledger",
+          "sequence-number": 3,
+          "description": "Payment posted to ledger."
+        },
+        {
+          "relationship-unique-id": "conn-ledger-payments",
+          "sequence-number": 4,
+          "description": "Instruction passed to payments gateway."
+        },
+        {
+          "relationship-unique-id": "conn-payments-kms",
+          "sequence-number": 5,
+          "description": "Message signed with HSM-held key."
+        },
+        {
+          "relationship-unique-id": "conn-payments-network",
+          "sequence-number": 6,
+          "description": "Signed message sent to the payment network."
+        }
+      ]
+    },
+    {
+      "unique-id": "flow-trade-to-report",
+      "name": "Trade capture to regulatory report",
+      "description": "A CDM trade is captured, stored and reported.",
+      "transitions": [
+        {
+          "relationship-unique-id": "conn-trade-cdmstore",
+          "sequence-number": 1,
+          "description": "CDM trade persisted."
+        },
+        {
+          "relationship-unique-id": "conn-trade-ledger",
+          "sequence-number": 2,
+          "description": "Cash movement posted."
+        },
+        {
+          "relationship-unique-id": "conn-reporting-cdmstore",
+          "sequence-number": 3,
+          "description": "Trades read for reporting."
+        },
+        {
+          "relationship-unique-id": "conn-reporting-ledger",
+          "sequence-number": 4,
+          "description": "Balances read for reporting."
+        },
+        {
+          "relationship-unique-id": "conn-reporting-archive",
+          "sequence-number": 5,
+          "description": "Filed report archived."
+        }
+      ]
+    },
+    {
+      "unique-id": "flow-crypto-evidence",
+      "name": "Declared vs observed crypto evidence",
+      "description": "Observed cryptography is collected and delivered to the auditor.",
+      "transitions": [
+        {
+          "relationship-unique-id": "conn-cicd-scanner",
+          "sequence-number": 1,
+          "description": "Build triggers code scan."
+        },
+        {
+          "relationship-unique-id": "conn-scanner-gateway",
+          "sequence-number": 2,
+          "description": "Network TLS probe of the edge."
+        },
+        {
+          "relationship-unique-id": "conn-kms-cbom",
+          "sequence-number": 3,
+          "description": "Key inventory exported."
+        },
+        {
+          "relationship-unique-id": "conn-scanner-cbom",
+          "sequence-number": 4,
+          "description": "CBOM published."
+        },
+        {
+          "relationship-unique-id": "conn-cbom-vault",
+          "sequence-number": 5,
+          "description": "CBOM exported as audit evidence."
+        }
+      ]
+    }
+  ]
+}

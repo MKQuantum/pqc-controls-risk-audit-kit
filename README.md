@@ -118,6 +118,19 @@ flowchart LR
     M -.-> C
     M -.-> D
 ```
+### 3. Everything you need to Setup a Toy-Bank to run a Demo of the Resource Kit
+
+Synthetic regulated bank described in FINOS CALM, ready for a Post-Quantum Cryptography (PQC) readiness review.
+
+All data is synthetic. Nothing in this package is a real bank, a real compliance claim, or production evidence.
+
+This package lets internal or external auditors practise (or demonstrate) a complete PQC readiness review against a realistic financial-services architecture. It supplies:
+
+- A machine-readable architecture (CALM) that declares cryptographic intent.
+- Control requirements mapped to the kit’s risk domains.
+- Synthetic CDM trades (FINOS Common Domain Model) that exercise long-lived data exposure (HNDL).
+- A declared-vs-observed crypto-diff tool that produces audit findings.
+- A full set of audit-program documents (Plan, RFI, Program, Report) aligned with Institute of Internal Auditors (IIA) practice.
 
 ## Quick start
 

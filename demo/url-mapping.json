@@ -1,0 +1,11 @@
+{
+  "https://toybank.example.com/controls/pqc/pqc-gov-01.requirement.json": "controls/pqc-gov-01.requirement.json",
+  "https://toybank.example.com/controls/pqc/pqc-inv-01.requirement.json": "controls/pqc-inv-01.requirement.json",
+  "https://toybank.example.com/controls/pqc/pqc-hndl-01.requirement.json": "controls/pqc-hndl-01.requirement.json",
+  "https://toybank.example.com/controls/pqc/pqc-3p-01.requirement.json": "controls/pqc-3p-01.requirement.json",
+  "https://toybank.example.com/controls/pqc/pqc-agi-01.requirement.json": "controls/pqc-agi-01.requirement.json",
+  "https://toybank.example.com/controls/pqc/pqc-mig-01.requirement.json": "controls/pqc-mig-01.requirement.json",
+  "https://toybank.example.com/controls/pqc/pqc-kms-01.requirement.json": "controls/pqc-kms-01.requirement.json",
+  "https://toybank.example.com/controls/pqc/pqc-ir-01.requirement.json": "controls/pqc-ir-01.requirement.json",
+  "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json": "controls/pqc-tls-01.requirement.json"
+}

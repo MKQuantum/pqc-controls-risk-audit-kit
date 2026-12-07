@@ -69,7 +69,7 @@ The kit is organized as a set of reusable, adaptable templates. Each piece can b
 | Folder | What it is | Status |
 | --- | --- | --- |
 | [`risk-controls-matrix/`](./risk-controls-matrix) | The **Risk and Controls Matrix** (spreadsheet): PQC risk domains, control objectives, and control activities linked to common frameworks | Planned |
-| [`audit-program/`](./audit-program) | **Audit Program documentation**: engagement letter, RFI, audit program, and audit report templates | In Progress |
+| [`audit-program/`](./audit-program) | **Audit Program documentation**: engagement letter, RFI, audit program, and audit report examples | In Progress |
 | [`docs/`](./docs) | Methodology, risk domain definitions, framework mapping guide, glossary, and FAQ | Planned |
 | [`slides/`](./slides) | Summary material from conferences, from the working group, or for Board briefings | In Progress |
 | [`demo/`](./demo) | Everything you need to setup a Toy Bank and run a simulated audit on. | In Progress |

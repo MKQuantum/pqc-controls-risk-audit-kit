@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://toybank.example.com/controls/pqc/pqc-tls-01.requirement.json",
+  "title": "PQC-TLS-01 Transport cryptography policy",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.3/meta/control-requirement.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "control-id": {
+      "const": "PQC-TLS-01"
+    },
+    "name": {
+      "const": "Transport cryptography policy"
+    },
+    "protocol-version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "key-exchange": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authentication": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pqc-status": {
+      "enum": [
+        "classical",
+        "hybrid-pilot",
+        "hybrid",
+        "pqc-only",
+        "vendor-controlled"
+      ]
+    },
+    "target-state": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "protocol-version",
+    "key-exchange",
+    "authentication",
+    "pqc-status",
+    "target-state"
+  ]
+}

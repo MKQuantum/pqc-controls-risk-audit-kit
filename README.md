@@ -23,6 +23,23 @@ Organizations already assure many technology and cyber risks through established
 
 In this context, "preparedness" is intentionally broad. It includes governance and accountability, cryptographic inventory and visibility, exposure of long-lived sensitive data, third-party and supply-chain dependencies, cryptographic agility, migration planning and execution, and the organization's ability to evidence all of the above to an auditor, a regulator, or a Board.
 
+## Recent Developments – December 2026 Guidance
+
+On 2 December 2026 the NSA advised organisations to **immediately accelerate** the transition to post-quantum cryptography, citing AI-company discoveries affecting some cryptography already in use, alongside the existing quantum threat. The same day, major technology companies (OpenAI, Anthropic, Cloudflare, Google and others) urged adoption of PQC “as soon as possible.” A parallel U.S. government statement assessed that the advances do not present an immediate and widespread threat, reinforcing the need for accelerated but measured action.
+
+**Key near-term priorities from the NSA CSA** and how they map to this kit’s Risk and Controls Matrix:
+
+| NSA Immediate Action | Related Risk Domain(s) in the Matrix |
+|----------------------|--------------------------------------|
+| Inventory cryptographic dependencies (TLS, IPsec, SSH, PKI, code signing, etc.) | Cryptographic and data asset governance – Incomplete cryptographic inventory |
+| Move TLS services to TLS 1.3 + hybrid PQC where available | Cryptographic agility; Transport / TLS policy |
+| Quantum-resistant firmware signatures & hardware roots of trust | Key management, PKI and identity – Key custody in hardware that can’t be upgraded |
+| CNSA 2.0 in acquisitions & validated products | Strategy and Governance; Third-party and Supplier Management |
+| Cryptographic agility (capacity for future algorithm updates) | Cryptographic agility |
+| Track & report quantum-vulnerable systems | Risk management and compliance; Cryptographic inventory |
+
+**Sources:** [NSA Press Release (2 Dec 2026)](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) · NSA CSA “Immediate Actions to Push Toward Post-Quantum” · [Joint tech-company statements](https://www.cbc.ca/news/world/us-ai-tech-cryptography-joint-warning-9.7446062)
+
 ## Why a Controls, Risk and Audit Approach
 
 A structured risk-and-controls approach is well-suited to this challenge because it turns an abstract, technical, long-horizon threat into something that boards, executives, and assurance functions can act on today. Specifically, it:

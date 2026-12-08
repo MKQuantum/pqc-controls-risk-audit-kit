@@ -1,0 +1,1 @@
+cyclonedx-python-lib[json-validation]>=11   # optional: only for --validate and the schema test

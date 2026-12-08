@@ -1,0 +1,1148 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:d3bbe71a-66af-5438-9444-eb7bfe6a999a",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-05T00:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "toybank-cbom-simulator",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "toy-bank",
+      "name": "Toy bank - PQC audit foundation",
+      "version": "0.1.0"
+    },
+    "properties": [
+      {
+        "name": "toybank:simulated",
+        "value": "true"
+      },
+      {
+        "name": "toybank:scenario",
+        "value": "default-v1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:aes-256-gcm:ae",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameterSetIdentifier": "256",
+          "mode": "gcm",
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5,
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:aes-256:ae",
+      "name": "AES-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameterSetIdentifier": "256",
+          "mode": "gcm",
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5,
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:curve25519-sha256:key-agree",
+      "name": "curve25519-sha256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "curve": "curve25519",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:ecdhe-p256:key-agree",
+      "name": "ECDHE-P256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "curve": "secp256r1",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "keyderive"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:ecdsa-p256:signature",
+      "name": "ECDSA-P256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "secp256r1",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:mlkem768x25519-sha256:kem",
+      "name": "mlkem768x25519-sha256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "curve": "curve25519",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3,
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:rsa-1024:signature",
+      "name": "RSA-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "1024",
+          "classicalSecurityLevel": 80,
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:rsa-2048:signature",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048",
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:rsa-3072:pke",
+      "name": "RSA-3072",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "3072",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:sha1withrsa-1024:signature",
+      "name": "SHA1withRSA-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "1024",
+          "classicalSecurityLevel": 80,
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:x25519mlkem768:kem",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "curve": "curve25519",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3,
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg:x25519mlkem768:kem:api-gateway-edge-tls-key-exchange",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "768",
+          "curve": "curve25519",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3,
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "calm:node-id",
+          "value": "api-gateway"
+        },
+        {
+          "name": "calm:asset",
+          "value": "edge-tls-key-exchange"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "tls-probe"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset:api-gateway:edge-tls-certificate",
+      "name": "edge-tls-certificate",
+      "properties": [
+        {
+          "name": "calm:node-id",
+          "value": "api-gateway"
+        },
+        {
+          "name": "calm:asset",
+          "value": "edge-tls-certificate"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=api-gateway.toybank.example",
+          "issuerName": "CN=Toy Bank Internal CA",
+          "notValidBefore": "2026-01-15T00:00:00Z",
+          "notValidAfter": "2027-01-15T00:00:00Z",
+          "signatureAlgorithmRef": "alg:ecdsa-p256:signature",
+          "subjectPublicKeyRef": "asset:api-gateway:edge-tls-certificate:pub",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset:api-gateway:edge-tls-certificate:pub",
+      "name": "edge-tls-certificate public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "alg:ecdsa-p256:signature",
+          "size": 256,
+          "format": "DER"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset:core-ledger:ledger-envelope-key",
+      "name": "ledger-envelope-key",
+      "properties": [
+        {
+          "name": "calm:node-id",
+          "value": "core-ledger"
+        },
+        {
+          "name": "calm:asset",
+          "value": "ledger-envelope-key"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "id": "asset:core-ledger:ledger-envelope-key",
+          "state": "active",
+          "algorithmRef": "alg:aes-256-gcm:ae",
+          "size": 256,
+          "format": "DER"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset:identity-service:jwt-signing-key",
+      "name": "jwt-signing-key",
+      "properties": [
+        {
+          "name": "calm:node-id",
+          "value": "identity-service"
+        },
+        {
+          "name": "calm:asset",
+          "value": "jwt-signing-key"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "id": "asset:identity-service:jwt-signing-key",
+          "state": "active",
+          "algorithmRef": "alg:rsa-2048:signature",
+          "size": 2048,
+          "format": "DER"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset:internal-ca:root-ca",
+      "name": "root-ca",
+      "properties": [
+        {
+          "name": "calm:node-id",
+          "value": "internal-ca"
+        },
+        {
+          "name": "calm:asset",
+          "value": "root-ca"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "key-store-export"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=internal-ca.toybank.example",
+          "issuerName": "CN=Toy Bank Internal CA",
+          "notValidBefore": "2026-01-15T00:00:00Z",
+          "notValidAfter": "2036-01-15T00:00:00Z",
+          "signatureAlgorithmRef": "alg:rsa-2048:signature",
+          "subjectPublicKeyRef": "asset:internal-ca:root-ca:pub",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset:internal-ca:root-ca:pub",
+      "name": "root-ca public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "alg:rsa-2048:signature",
+          "size": 2048,
+          "format": "DER"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset:kms:master-keys",
+      "name": "master-keys",
+      "properties": [
+        {
+          "name": "calm:node-id",
+          "value": "kms"
+        },
+        {
+          "name": "calm:asset",
+          "value": "master-keys"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "key-store-export"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "id": "asset:kms:master-keys",
+          "state": "active",
+          "algorithmRef": "alg:aes-256:ae",
+          "size": 256,
+          "format": "DER",
+          "securedBy": {
+            "mechanism": "HSM"
+          }
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset:kms:wrapping-keys",
+      "name": "wrapping-keys",
+      "properties": [
+        {
+          "name": "calm:node-id",
+          "value": "kms"
+        },
+        {
+          "name": "calm:asset",
+          "value": "wrapping-keys"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "key-store-export"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "id": "asset:kms:wrapping-keys",
+          "state": "active",
+          "algorithmRef": "alg:rsa-3072:pke",
+          "size": 3072,
+          "format": "DER",
+          "securedBy": {
+            "mechanism": "HSM"
+          }
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "asset:payments-gateway:iso20022-message-signing-key",
+      "name": "iso20022-message-signing-key",
+      "properties": [
+        {
+          "name": "calm:node-id",
+          "value": "payments-gateway"
+        },
+        {
+          "name": "calm:asset",
+          "value": "iso20022-message-signing-key"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "id": "asset:payments-gateway:iso20022-message-signing-key",
+          "state": "active",
+          "algorithmRef": "alg:rsa-2048:signature",
+          "size": 2048,
+          "format": "DER"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert:regulatory-reporting:legacy",
+      "name": "legacy-reporting-cert",
+      "properties": [
+        {
+          "name": "calm:node-id",
+          "value": "regulatory-reporting"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "tls-probe"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=legacy-reporting.toybank.example",
+          "issuerName": "CN=Toy Bank Internal CA",
+          "notValidBefore": "2026-01-15T00:00:00Z",
+          "notValidAfter": "2027-01-15T00:00:00Z",
+          "signatureAlgorithmRef": "alg:sha1withrsa-1024:signature",
+          "subjectPublicKeyRef": "cert:regulatory-reporting:legacy:pub",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert:regulatory-reporting:legacy:pub",
+      "name": "legacy-reporting-cert public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "alg:rsa-1024:signature",
+          "size": 1024,
+          "format": "DER"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert:unmapped:report-sandbox",
+      "name": "unmapped-host-cert",
+      "properties": [
+        {
+          "name": "calm:observed-by",
+          "value": "tls-probe"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=report-sandbox.toybank.example",
+          "issuerName": "CN=Toy Bank Internal CA",
+          "notValidBefore": "2026-01-15T00:00:00Z",
+          "notValidAfter": "2027-01-15T00:00:00Z",
+          "signatureAlgorithmRef": "alg:ecdsa-p256:signature",
+          "subjectPublicKeyRef": "cert:unmapped:report-sandbox:pub",
+          "certificateFormat": "X.509"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert:unmapped:report-sandbox:pub",
+      "name": "unmapped-host-cert public key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "alg:ecdsa-p256:signature",
+          "size": 256,
+          "format": "DER"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key:core-ledger:hardcoded",
+      "name": "hard-coded export signing key",
+      "properties": [
+        {
+          "name": "calm:node-id",
+          "value": "core-ledger"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "code-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "id": "key:core-ledger:hardcoded",
+          "state": "active",
+          "algorithmRef": "alg:rsa-2048:signature",
+          "size": 2048,
+          "format": "DER"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/ledger/legacy/export.py",
+            "line": 42,
+            "additionalContext": "PEM block in source"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:api-gateway:legacy-8443",
+      "name": "api-gateway legacy listener :8443",
+      "properties": [
+        {
+          "name": "calm:node-id",
+          "value": "api-gateway"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "tls-probe"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:rsa-2048:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-ca-kms",
+      "name": "conn-ca-kms (mTLS)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-ca-kms"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-cicd-scanner",
+      "name": "conn-cicd-scanner (HTTPS)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-cicd-scanner"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-gateway-identity",
+      "name": "conn-gateway-identity (mTLS)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-gateway-identity"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-gateway-ledger",
+      "name": "conn-gateway-ledger (mTLS)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-gateway-ledger"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:x25519mlkem768:kem",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-gateway-siem",
+      "name": "conn-gateway-siem (TLS)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-gateway-siem"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-identity-kms",
+      "name": "conn-identity-kms (mTLS)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-identity-kms"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-kms-siem",
+      "name": "conn-kms-siem (TLS)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-kms-siem"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-ledger-archive",
+      "name": "conn-ledger-archive (SFTP)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-ledger-archive"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "ssh",
+          "version": "2.0",
+          "cryptoRefArray": [
+            "alg:curve25519-sha256:key-agree",
+            "alg:rsa-2048:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-ledger-kms",
+      "name": "conn-ledger-kms (mTLS)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-ledger-kms"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-ledger-ledgerdb",
+      "name": "conn-ledger-ledgerdb (JDBC)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-ledger-ledgerdb"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:rsa-2048:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-ledger-payments",
+      "name": "conn-ledger-payments (mTLS)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-ledger-payments"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-payments-kms",
+      "name": "conn-payments-kms (mTLS)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-payments-kms"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-reporting-archive",
+      "name": "conn-reporting-archive (SFTP)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-reporting-archive"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "ssh",
+          "version": "2.0",
+          "cryptoRefArray": [
+            "alg:mlkem768x25519-sha256:kem",
+            "alg:rsa-2048:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-reporting-cdmstore",
+      "name": "conn-reporting-cdmstore (JDBC)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-reporting-cdmstore"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-reporting-ledger",
+      "name": "conn-reporting-ledger (mTLS)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-reporting-ledger"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-scanner-cbom",
+      "name": "conn-scanner-cbom (HTTPS)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-scanner-cbom"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-trade-cdmstore",
+      "name": "conn-trade-cdmstore (JDBC)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-trade-cdmstore"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-trade-ledger",
+      "name": "conn-trade-ledger (mTLS)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-trade-ledger"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "config-scan"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:ecdhe-p256:key-agree",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto:conn-web-gateway",
+      "name": "conn-web-gateway (HTTPS)",
+      "properties": [
+        {
+          "name": "calm:relationship-id",
+          "value": "conn-web-gateway"
+        },
+        {
+          "name": "calm:observed-by",
+          "value": "tls-probe"
+        }
+      ],
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg:x25519mlkem768:kem",
+            "alg:ecdsa-p256:signature"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,678 @@
+{
+  "metadata": {
+    "architecture": "Toy bank - PQC audit foundation",
+    "architecture_version": "0.1.0",
+    "observed": {
+      "timestamp": "2026-12-05T00:00:00Z",
+      "simulated": true,
+      "scenario": "default-v1",
+      "spec": "1.6",
+      "serial": "urn:uuid:d3bbe71a-66af-5438-9444-eb7bfe6a999a",
+      "tool": "toybank-cbom-simulator"
+    },
+    "coverage_target_percent": 80
+  },
+  "summary": {
+    "findings": 20,
+    "by_severity": {
+      "high": 4,
+      "medium": 4,
+      "low": 9,
+      "info": 3
+    },
+    "by_status": {
+      "mismatch": 2,
+      "undeclared": 3,
+      "not-observed": 9,
+      "coverage": 1,
+      "orphan": 1,
+      "drift-different": 1,
+      "drift-stronger": 3
+    },
+    "matched": 21,
+    "fail_on": "high",
+    "verdict": "FAIL",
+    "reasons": [
+      "4 finding(s) at or above 'high'",
+      "inventory coverage below target"
+    ]
+  },
+  "coverage": {
+    "declared_items": 36,
+    "observed_items": 27,
+    "percent": 75.0,
+    "target": 80,
+    "met": false
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "high",
+      "status": "mismatch",
+      "kind": "asset",
+      "location": "internal-ca/root-ca",
+      "title": "Algorithm differs from declaration (weaker)",
+      "declared": "RSA-3072",
+      "observed": "RSA-2048 (certificate, subject CN=internal-ca.toybank.example, expires 2036-01-15T00:00:00Z)",
+      "note": "RSA-2048 is smaller than declared RSA-3072",
+      "control": "PQC-KMS-01"
+    },
+    {
+      "id": "F-002",
+      "severity": "high",
+      "status": "mismatch",
+      "kind": "connection",
+      "location": "conn-gateway-identity",
+      "title": "Protocol version lower than declared",
+      "declared": "TLS1.3",
+      "observed": "TLS 1.2",
+      "note": "Downgrade relative to the declared design.",
+      "control": "PQC-TLS-01"
+    },
+    {
+      "id": "F-003",
+      "severity": "high",
+      "status": "undeclared",
+      "kind": "undeclared",
+      "location": "core-ledger",
+      "title": "Embedded key material in code",
+      "declared": "not in model",
+      "observed": "hard-coded export signing key: RSA-2048 (key, private-key, 2048 bits) at src/ledger/legacy/export.py:42",
+      "note": "Add it to the model's declared-crypto-assets, or remove it.",
+      "control": "PQC-KMS-01"
+    },
+    {
+      "id": "F-004",
+      "severity": "high",
+      "status": "undeclared",
+      "kind": "undeclared",
+      "location": "regulatory-reporting",
+      "title": "Weak undeclared cryptographic asset",
+      "declared": "not in model",
+      "observed": "legacy-reporting-cert: RSA-1024 (certificate, subject CN=legacy-reporting.toybank.example, expires 2027-01-15T00:00:00Z)",
+      "note": "RSA modulus below 2048 bits; deprecated primitive (SHA-1/MD5/DES/RC4)",
+      "control": "PQC-INV-01"
+    },
+    {
+      "id": "F-005",
+      "severity": "medium",
+      "status": "not-observed",
+      "kind": "asset",
+      "location": "internal-ca/issuing-ca",
+      "title": "Declared crypto asset not observed",
+      "declared": "ECDSA-P256",
+      "observed": "no scan evidence",
+      "note": "Coverage gap: extend discovery (key-store export, code or config scan) to this asset.",
+      "control": "PQC-KMS-01"
+    },
+    {
+      "id": "F-006",
+      "severity": "medium",
+      "status": "coverage",
+      "kind": "coverage",
+      "location": "inventory",
+      "title": "Inventory coverage below target",
+      "declared": "80% target (PQC-INV-01)",
+      "observed": "75% (27/36)",
+      "note": "Declared items with no matching scan evidence; see the not-observed findings.",
+      "control": "PQC-INV-01"
+    },
+    {
+      "id": "F-007",
+      "severity": "medium",
+      "status": "undeclared",
+      "kind": "undeclared",
+      "location": "api-gateway",
+      "title": "Undeclared protocol endpoint",
+      "declared": "not in model",
+      "observed": "TLS 1.2 / ECDH-P256 / RSA-2048",
+      "note": "Listener or link not described by the model; it may be a legacy or shadow endpoint.",
+      "control": "PQC-TLS-01"
+    },
+    {
+      "id": "F-008",
+      "severity": "medium",
+      "status": "orphan",
+      "kind": "undeclared",
+      "location": "cert:unmapped:report-sandbox",
+      "title": "Cryptographic asset with no CALM mapping",
+      "declared": "not in model",
+      "observed": "unmapped-host-cert: ECDSA-P256 (certificate, subject CN=report-sandbox.toybank.example, expires 2027-01-15T00:00:00Z)",
+      "note": "Scanner could not map this asset to a node or relationship; triage ownership.",
+      "control": "PQC-INV-01"
+    },
+    {
+      "id": "F-009",
+      "severity": "low",
+      "status": "not-observed",
+      "kind": "asset",
+      "location": "ci-cd-pipeline/artifact-signing-key",
+      "title": "Declared crypto asset not observed",
+      "declared": "ECDSA-P256",
+      "observed": "no scan evidence",
+      "note": "Coverage gap: extend discovery (key-store export, code or config scan) to this asset.",
+      "control": "PQC-INV-01"
+    },
+    {
+      "id": "F-010",
+      "severity": "low",
+      "status": "drift-different",
+      "kind": "asset",
+      "location": "identity-service/jwt-signing-key",
+      "title": "Algorithm differs from declaration (different)",
+      "declared": "ECDSA-P256 (ES256)",
+      "observed": "RSA-2048 (key, private-key, 2048 bits)",
+      "note": "declared ECDSA-P256, observed RSA-2048 (same protection class)",
+      "control": "PQC-INV-01"
+    },
+    {
+      "id": "F-011",
+      "severity": "low",
+      "status": "not-observed",
+      "kind": "asset",
+      "location": "records-archive/archive-integrity-signature",
+      "title": "Declared crypto asset not observed",
+      "declared": "RSA-2048",
+      "observed": "no scan evidence",
+      "note": "Coverage gap: extend discovery (key-store export, code or config scan) to this asset.",
+      "control": "PQC-INV-01"
+    },
+    {
+      "id": "F-012",
+      "severity": "low",
+      "status": "not-observed",
+      "kind": "connection",
+      "location": "conn-cbom-vault",
+      "title": "Declared connection not observed",
+      "declared": "TLS1.3, ECDHE-P256",
+      "observed": "no scan evidence",
+      "note": "Coverage gap.",
+      "control": "PQC-TLS-01"
+    },
+    {
+      "id": "F-013",
+      "severity": "low",
+      "status": "not-observed",
+      "kind": "connection",
+      "location": "conn-cicd-vault",
+      "title": "Declared connection not observed",
+      "declared": "TLS1.3, ECDHE-P256",
+      "observed": "no scan evidence",
+      "note": "Coverage gap.",
+      "control": "PQC-TLS-01"
+    },
+    {
+      "id": "F-014",
+      "severity": "low",
+      "status": "not-observed",
+      "kind": "connection",
+      "location": "conn-identity-kycvendor",
+      "title": "Third-party link not observable",
+      "declared": "vendor-controlled",
+      "observed": "no scan evidence",
+      "note": "Crypto is controlled by kyc-vendor; obtain an attestation instead of a scan.",
+      "control": "PQC-3P-01"
+    },
+    {
+      "id": "F-015",
+      "severity": "low",
+      "status": "not-observed",
+      "kind": "connection",
+      "location": "conn-kms-cbom",
+      "title": "Declared connection not observed",
+      "declared": "TLS1.3, ECDHE-P256",
+      "observed": "no scan evidence",
+      "note": "Coverage gap.",
+      "control": "PQC-TLS-01"
+    },
+    {
+      "id": "F-016",
+      "severity": "low",
+      "status": "not-observed",
+      "kind": "connection",
+      "location": "conn-payments-network",
+      "title": "Third-party link not observable",
+      "declared": "vendor-controlled",
+      "observed": "no scan evidence",
+      "note": "Crypto is controlled by payment-network; obtain an attestation instead of a scan.",
+      "control": "PQC-3P-01"
+    },
+    {
+      "id": "F-017",
+      "severity": "low",
+      "status": "not-observed",
+      "kind": "connection",
+      "location": "conn-siem-vault",
+      "title": "Declared connection not observed",
+      "declared": "TLS1.3, ECDHE-P256",
+      "observed": "no scan evidence",
+      "note": "Coverage gap.",
+      "control": "PQC-TLS-01"
+    },
+    {
+      "id": "F-018",
+      "severity": "info",
+      "status": "drift-stronger",
+      "kind": "asset",
+      "location": "kms/wrapping-keys",
+      "title": "Algorithm differs from declaration (stronger)",
+      "declared": "RSA-2048",
+      "observed": "RSA-3072 (key, private-key, 3072 bits)",
+      "note": "RSA-3072 is larger than declared RSA-2048",
+      "control": "PQC-KMS-01"
+    },
+    {
+      "id": "F-019",
+      "severity": "info",
+      "status": "drift-stronger",
+      "kind": "connection",
+      "location": "conn-gateway-ledger",
+      "title": "Key-exchange differs from declaration (stronger)",
+      "declared": "ECDHE-P256",
+      "observed": "X25519+ML-KEM-768",
+      "note": "observed X25519+ML-KEM-768 offers more protection than declared ECDH-P256 (declared pqc-status: classical)",
+      "control": "PQC-TLS-01"
+    },
+    {
+      "id": "F-020",
+      "severity": "info",
+      "status": "drift-stronger",
+      "kind": "connection",
+      "location": "conn-reporting-archive",
+      "title": "Key-exchange differs from declaration (stronger)",
+      "declared": "curve25519-sha256",
+      "observed": "X25519+ML-KEM-768",
+      "note": "observed X25519+ML-KEM-768 offers more protection than declared X25519 (declared pqc-status: classical)",
+      "control": "PQC-TLS-01"
+    }
+  ],
+  "exposure": {
+    "key_exchange_classes": {
+      "classical": 16,
+      "hybrid": 3,
+      "pqc": 0,
+      "unknown": 0,
+      "not observed": 6
+    },
+    "hybrid_claims": {
+      "verified": 1,
+      "contradicted": 0,
+      "unverified": 0
+    },
+    "hndl_priority": [
+      {
+        "relationship": "conn-trade-cdmstore",
+        "endpoints": "treasury-trade-capture -> cdm-trade-store",
+        "key_exchange_class": "classical",
+        "basis": "observed",
+        "data_nodes": [
+          "cdm-trade-store"
+        ]
+      },
+      {
+        "relationship": "conn-reporting-cdmstore",
+        "endpoints": "regulatory-reporting -> cdm-trade-store",
+        "key_exchange_class": "classical",
+        "basis": "observed",
+        "data_nodes": [
+          "cdm-trade-store"
+        ]
+      },
+      {
+        "relationship": "conn-ledger-archive",
+        "endpoints": "core-ledger -> records-archive",
+        "key_exchange_class": "classical",
+        "basis": "observed",
+        "data_nodes": [
+          "records-archive"
+        ]
+      }
+    ],
+    "hndl_protected": [
+      {
+        "relationship": "conn-reporting-archive",
+        "endpoints": "regulatory-reporting -> records-archive",
+        "key_exchange_class": "hybrid",
+        "basis": "observed",
+        "data_nodes": [
+          "records-archive"
+        ]
+      }
+    ],
+    "observed_asymmetric_assets": 9,
+    "quantum_vulnerable_assets": 8
+  },
+  "comparisons": [
+    {
+      "scope": "asset",
+      "location": "api-gateway/edge-tls-certificate",
+      "field": "algorithm",
+      "declared": "ECDSA-P256",
+      "observed": "ECDSA-P256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "asset",
+      "location": "api-gateway/edge-tls-key-exchange",
+      "field": "algorithm",
+      "declared": "X25519MLKEM768 (pilot, classical fallback)",
+      "observed": "X25519+ML-KEM-768",
+      "status": "same",
+      "observed_by": "tls-probe"
+    },
+    {
+      "scope": "asset",
+      "location": "identity-service/jwt-signing-key",
+      "field": "algorithm",
+      "declared": "ECDSA-P256 (ES256)",
+      "observed": "RSA-2048",
+      "status": "different",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "asset",
+      "location": "core-ledger/ledger-envelope-key",
+      "field": "algorithm",
+      "declared": "AES-256-GCM",
+      "observed": "AES-256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "asset",
+      "location": "payments-gateway/iso20022-message-signing-key",
+      "field": "algorithm",
+      "declared": "RSA-2048",
+      "observed": "RSA-2048",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "asset",
+      "location": "records-archive/archive-integrity-signature",
+      "field": "algorithm",
+      "declared": "RSA-2048",
+      "observed": null,
+      "status": "not-observed"
+    },
+    {
+      "scope": "asset",
+      "location": "kms/master-keys",
+      "field": "algorithm",
+      "declared": "AES-256",
+      "observed": "AES-256",
+      "status": "same",
+      "observed_by": "key-store-export"
+    },
+    {
+      "scope": "asset",
+      "location": "kms/wrapping-keys",
+      "field": "algorithm",
+      "declared": "RSA-2048",
+      "observed": "RSA-3072",
+      "status": "stronger",
+      "observed_by": "key-store-export"
+    },
+    {
+      "scope": "asset",
+      "location": "internal-ca/root-ca",
+      "field": "algorithm",
+      "declared": "RSA-3072",
+      "observed": "RSA-2048",
+      "status": "weaker",
+      "observed_by": "key-store-export"
+    },
+    {
+      "scope": "asset",
+      "location": "internal-ca/issuing-ca",
+      "field": "algorithm",
+      "declared": "ECDSA-P256",
+      "observed": null,
+      "status": "not-observed"
+    },
+    {
+      "scope": "asset",
+      "location": "ci-cd-pipeline/artifact-signing-key",
+      "field": "algorithm",
+      "declared": "ECDSA-P256",
+      "observed": null,
+      "status": "not-observed"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-web-gateway",
+      "field": "*",
+      "declared": "hybrid-pilot",
+      "observed": "TLS 1.3 / X25519+ML-KEM-768 / ECDSA-P256",
+      "status": "same",
+      "observed_by": "tls-probe"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-gateway-identity",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.2 / ECDH-P256 / ECDSA-P256",
+      "status": "differs",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-gateway-ledger",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.3 / X25519+ML-KEM-768 / ECDSA-P256",
+      "status": "differs",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-identity-kycvendor",
+      "field": "*",
+      "declared": "vendor-controlled",
+      "observed": null,
+      "status": "not-observed"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-ledger-ledgerdb",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.2 / ECDH-P256 / RSA-2048",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-ledger-payments",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.3 / ECDH-P256 / ECDSA-P256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-payments-network",
+      "field": "*",
+      "declared": "vendor-controlled",
+      "observed": null,
+      "status": "not-observed"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-trade-cdmstore",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.3 / ECDH-P256 / ECDSA-P256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-trade-ledger",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.3 / ECDH-P256 / ECDSA-P256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-reporting-ledger",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.3 / ECDH-P256 / ECDSA-P256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-reporting-cdmstore",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.3 / ECDH-P256 / ECDSA-P256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-reporting-archive",
+      "field": "*",
+      "declared": "classical",
+      "observed": "SSH 2.0 / X25519+ML-KEM-768 / RSA-2048",
+      "status": "differs",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-ledger-archive",
+      "field": "*",
+      "declared": "classical",
+      "observed": "SSH 2.0 / X25519 / RSA-2048",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-ledger-kms",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.3 / ECDH-P256 / ECDSA-P256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-identity-kms",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.3 / ECDH-P256 / ECDSA-P256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-payments-kms",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.3 / ECDH-P256 / ECDSA-P256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-ca-kms",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.3 / ECDH-P256 / ECDSA-P256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-kms-siem",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.3 / ECDH-P256 / ECDSA-P256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-gateway-siem",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.3 / ECDH-P256 / ECDSA-P256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-cicd-scanner",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.3 / ECDH-P256 / ECDSA-P256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-scanner-gateway",
+      "field": "*",
+      "declared": "observer link",
+      "observed": null,
+      "status": "excluded"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-scanner-payments",
+      "field": "*",
+      "declared": "observer link",
+      "observed": null,
+      "status": "excluded"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-scanner-cbom",
+      "field": "*",
+      "declared": "classical",
+      "observed": "TLS 1.3 / ECDH-P256 / ECDSA-P256",
+      "status": "same",
+      "observed_by": "config-scan"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-kms-cbom",
+      "field": "*",
+      "declared": "classical",
+      "observed": null,
+      "status": "not-observed"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-cbom-vault",
+      "field": "*",
+      "declared": "classical",
+      "observed": null,
+      "status": "not-observed"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-siem-vault",
+      "field": "*",
+      "declared": "classical",
+      "observed": null,
+      "status": "not-observed"
+    },
+    {
+      "scope": "connection",
+      "location": "conn-cicd-vault",
+      "field": "*",
+      "declared": "classical",
+      "observed": null,
+      "status": "not-observed"
+    }
+  ]
+}
